@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:name=".QuizApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.QuizApp"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name=".ui.LoadingActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.LoginActivity"
+            android:exported="true">
+        </activity>
+
+        <activity android:name=".ui.AdminDashboardActivity" android:exported="false" />
+        <activity android:name=".ui.StudentDashboardActivity" android:exported="false" />
+        <activity android:name=".ui.CreateAccountActivity" android:exported="false" />
+        <activity android:name=".ui.ManageAccountsActivity" android:exported="false" />
+        <activity android:name=".ui.CreateQuizActivity" android:exported="false" />
+        <activity android:name=".ui.AddQuestionActivity" android:exported="false" />
+        <activity android:name=".ui.MyQuizzesActivity" android:exported="false" />
+        <activity android:name=".ui.QuizListActivity" android:exported="false" />
+        <activity android:name=".ui.TakeQuizActivity" android:exported="false" />
+        <activity android:name=".ui.ResultActivity" android:exported="false" />
+        <activity android:name=".ui.MyResultsActivity" android:exported="false" />
+
+        <meta-data
+            android:name="preloaded_fonts"
+            android:resource="@array/preloaded_fonts" />
+
+    </application>
+
+</manifest>

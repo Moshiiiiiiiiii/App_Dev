@@ -1,0 +1,4 @@
+- [x] Fix constraints for `imageView6` in `activity_admin_dashboard.xml`
+- [x] Fix constraints for `imageView2` in `activity_admin_dashboard.xml`
+- [x] Remove `imageView7` from `activity_admin_dashboard.xml`
+- [x] Verify build and layout
