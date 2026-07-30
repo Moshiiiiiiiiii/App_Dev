@@ -28,6 +28,11 @@ The database seeds one default admin/teacher account the first time the app
 runs:
 
 ```
+
+#AS TEACHER
+username:teacher
+password:teacher123
+#AS ADMIN 
 username: admin
 password: admin123
 ```
