@@ -24,6 +24,7 @@
         </activity>
 
         <activity android:name=".ui.AdminDashboardActivity" android:exported="false" />
+        <activity android:name=".ui.TeacherDashboardActivity" android:exported="false" />
         <activity android:name=".ui.StudentDashboardActivity" android:exported="false" />
         <activity android:name=".ui.CreateAccountActivity" android:exported="false" />
         <activity android:name=".ui.ManageAccountsActivity" android:exported="false" />
@@ -34,6 +35,7 @@
         <activity android:name=".ui.TakeQuizActivity" android:exported="false" />
         <activity android:name=".ui.ResultActivity" android:exported="false" />
         <activity android:name=".ui.MyResultsActivity" android:exported="false" />
+        <activity android:name=".ui.ReviewQuizActivity" android:exported="false" />
 
         <meta-data
             android:name="preloaded_fonts"

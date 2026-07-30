@@ -1,25 +1,23 @@
-# Implementation Plan - Fix ImageView Constraints and Positioning
+# Implementation Plan - Enable Free Movement in Layout Editor
 
-The user is experiencing issues where `ImageView`s in the `AdminDashboardActivity` are not staying in their intended positions. This is caused by missing layout constraints in the `ConstraintLayout` (making them jump to the top-left at runtime) and potentially unintended placement in the `LinearLayout`.
+The user wants to be able to move text and images freely to any position within the layout editor. To achieve this in a `ConstraintLayout`, views must be constrained to both sides (Left/Right and Top/Bottom) so that they can be positioned using "Bias" attributes.
 
 ## Proposed Changes
 
 ### [Component] UI - Admin Dashboard
 
 #### [MODIFY] [activity_admin_dashboard.xml](file:///C:/Users/salon/Downloads/QuizApp/app/src/main/res/layout/activity_admin_dashboard.xml)
-- **Fix `imageView6` (Add Icon)**:
-    - Add constraints to align it to the left side of the "Create New Quiz" card.
-    - Position it vertically centered.
-- **Fix `imageView2` (Decorative Icon)**:
-    - Add constraints to position it on the right side, potentially overlapping or near the arrow, based on the editor's absolute position.
-- **Fix `imageView7`**:
-    - Remove this if it was added by mistake at the bottom of the screen.
-    - *Assumption*: Since it uses the same placeholder as `imageView2`, it might be an accidental duplication.
+- Update all views inside the `MaterialCardView` containers (Titles, Subtitles, Arrows, and Icons) to be "Fully Constrained":
+    - Add missing horizontal constraints (ensure every view has both `app:layout_constraintStart_toStartOf="parent"` and `app:layout_constraintEnd_toEndOf="parent"`).
+    - Add missing vertical constraints (ensure every view has both `app:layout_constraintTop_toTopOf="parent"` and `app:layout_constraintBottom_toBottomOf="parent"`).
+    - Remove fixed `android:layout_marginStart` or `android:layout_marginTop` where they conflict with bias positioning.
+    - Add `app:layout_constraintHorizontal_bias` and `app:layout_constraintVertical_bias` to every view.
+- Setting these up correctly will allow the Android Studio Layout Editor to show "Bias Sliders" in the Attributes panel, allowing the user to drag the elements anywhere they want.
 
 ## Verification Plan
 
 ### Manual Verification
 - Open the layout in the Android Studio Layout Editor.
-- Verify that all "unconstrained view" warnings are gone.
-- Run the app and verify that the icons in the "Create New Quiz" button stay in their correct spots.
-- Check that the bottom of the screen is clean (no extra placeholder image).
+- Select a view (e.g., the title text inside a card).
+- Verify that you can now drag the view freely within the card, and Android Studio updates the `horizontal_bias` and `vertical_bias` automatically.
+- Ensure the layout remains consistent and responsive on the device.

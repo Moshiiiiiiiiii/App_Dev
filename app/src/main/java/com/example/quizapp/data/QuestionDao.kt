@@ -8,6 +8,9 @@ interface QuestionDao {
     @Insert
     suspend fun insert(question: Question): Long
 
+    @Update
+    suspend fun update(question: Question)
+
     @Delete
     suspend fun delete(question: Question)
 

@@ -24,9 +24,16 @@ class StudentDashboardActivity : AppCompatActivity() {
             startActivity(Intent(this, MyResultsActivity::class.java))
         }
         binding.buttonLogout.setOnClickListener {
-            Session.logout()
-            startActivity(Intent(this, LoginActivity::class.java))
-            finish()
+            androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("Sign Out")
+                .setMessage("Are you sure you want to sign out?")
+                .setPositiveButton("Sign Out") { _, _ ->
+                    Session.logout()
+                    startActivity(Intent(this, LoginActivity::class.java))
+                    finish()
+                }
+                .setNegativeButton("Cancel", null)
+                .show()
         }
     }
 }

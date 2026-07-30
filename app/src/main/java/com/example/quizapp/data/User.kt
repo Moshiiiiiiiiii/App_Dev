@@ -4,7 +4,8 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 
 enum class Role {
-    ADMIN,   // teacher / account creator
+    ADMIN,   // system administrator
+    TEACHER, // quiz / account creator
     STUDENT
 }
 

@@ -31,8 +31,9 @@ class MyQuizzesActivity : AppCompatActivity() {
         lifecycleScope.launch {
             val quizzes = db.quizDao().getByCreator(user.id)
             val rows = quizzes.map { quiz ->
+                val typeLabel = if (quiz.type == com.example.quizapp.data.QuizType.EXAM) "[EXAM]" else "[QUIZ]"
                 SimpleRow(
-                    title = quiz.title,
+                    title = "$typeLabel ${quiz.title}",
                     subtitle = quiz.description.ifEmpty { "No description" },
                     tag = quiz
                 )

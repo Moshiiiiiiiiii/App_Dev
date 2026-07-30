@@ -22,7 +22,8 @@ class LoginActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         binding.textHint.text =
-            "First time? Default teacher/admin login:\nusername: ${AppDatabase.DEFAULT_ADMIN_USERNAME}  password: ${AppDatabase.DEFAULT_ADMIN_PASSWORD}"
+            "Default Admin: ${AppDatabase.DEFAULT_ADMIN_USERNAME} / ${AppDatabase.DEFAULT_ADMIN_PASSWORD}\n" +
+            "Default Teacher: ${AppDatabase.DEFAULT_TEACHER_USERNAME} / ${AppDatabase.DEFAULT_TEACHER_PASSWORD}"
 
         binding.buttonLogin.setOnClickListener { attemptLogin() }
         binding.textRegister.setOnClickListener {
@@ -46,10 +47,10 @@ class LoginActivity : AppCompatActivity() {
                 return@launch
             }
             Session.currentUser = user
-            val intent = if (user.role == Role.ADMIN) {
-                Intent(this@LoginActivity, AdminDashboardActivity::class.java)
-            } else {
-                Intent(this@LoginActivity, StudentDashboardActivity::class.java)
+            val intent = when (user.role) {
+                Role.ADMIN -> Intent(this@LoginActivity, AdminDashboardActivity::class.java)
+                Role.TEACHER -> Intent(this@LoginActivity, TeacherDashboardActivity::class.java)
+                Role.STUDENT -> Intent(this@LoginActivity, StudentDashboardActivity::class.java)
             }
             startActivity(intent)
             finish()

@@ -16,4 +16,10 @@ interface ResultDao {
 
     @Query("SELECT * FROM quiz_results ORDER BY timestamp DESC")
     suspend fun getAll(): List<QuizResult>
+
+    @Query("SELECT * FROM quiz_results WHERE quizId IN (SELECT id FROM quizzes WHERE createdByUserId = :teacherId) ORDER BY timestamp DESC")
+    suspend fun getForTeacher(teacherId: Long): List<QuizResult>
+
+    @Query("SELECT * FROM quiz_results WHERE quizId = :quizId AND studentId = :studentId LIMIT 1")
+    suspend fun getResultForStudent(quizId: Long, studentId: Long): QuizResult?
 }

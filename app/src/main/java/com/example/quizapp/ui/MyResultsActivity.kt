@@ -1,5 +1,6 @@
 package com.example.quizapp.ui
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
@@ -37,10 +38,18 @@ class MyResultsActivity : AppCompatActivity() {
                 val percent = if (it.totalQuestions > 0) (it.score * 100 / it.totalQuestions) else 0
                 SimpleRow(
                     title = it.quizTitle,
-                    subtitle = "Score: ${it.score}/${it.totalQuestions} ($percent%) · ${dateFormat.format(Date(it.timestamp))}"
+                    subtitle = "Score: ${it.score}/${it.totalQuestions} ($percent%) · ${dateFormat.format(Date(it.timestamp))}",
+                    tag = it
                 )
             }
-            binding.recyclerResults.adapter = SimpleListAdapter(rows)
+            binding.recyclerResults.adapter = SimpleListAdapter(rows) { row ->
+                val result = row.tag as com.example.quizapp.data.QuizResult
+                val intent = Intent(this@MyResultsActivity, ReviewQuizActivity::class.java)
+                intent.putExtra("quizId", result.quizId)
+                intent.putExtra("quizTitle", result.quizTitle)
+                intent.putExtra("userAnswersJson", result.userAnswersJson)
+                startActivity(intent)
+            }
             binding.textEmpty.visibility = if (rows.isEmpty()) android.view.View.VISIBLE else android.view.View.GONE
         }
     }

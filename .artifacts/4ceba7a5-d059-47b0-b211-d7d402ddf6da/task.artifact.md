@@ -1,0 +1,9 @@
+- `[x]` Update `QuizResult.kt` to store user choices in JSON/String format
+- `[x]` Update `AppDatabase.kt` to version 4 with destructive migration
+- `[x]` Update `TakeQuizActivity.kt` to save full user answers on submit
+- `[x]` Create `item_review_row.xml` for highlighting right/wrong answers
+- `[x]` Create `activity_review_quiz.xml` and `ReviewQuizActivity.kt`
+- `[x]` Create `ReviewAdapter.kt` to handle the colored review list
+- `[x]` Update `MyResultsActivity.kt` to allow tapping results for review
+- `[x]` Register `ReviewQuizActivity` in `AndroidManifest.xml`
+- `[x]` Verify review accuracy and color coding
